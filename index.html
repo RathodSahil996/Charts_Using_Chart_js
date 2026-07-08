@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Chart.js Tutorial</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+
+        .chart-container {
+            width: 600px;
+            margin: auto;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>My First Chart</h2>
+    <div class="chart-container">
+        <canvas id="myChart"></canvas>
+    </div>
+    <!-- ✅ Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        const ctx = document.getElementById('myChart');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr'],
+                datasets: [{
+                    label: 'Sales 2027',
+                    data: [12, 19, 23, 15],
+                    backgroundColor: ['red']
+                },
+                {
+                    label: 'Sales 2028',
+                    data: [22, 22, 30, 33],
+                    backgroundColor: ['purple']
+                }
+                
+                ]
+            }
+        }); 
+
+        new Chart(ctx,{
+            type : 'line',
+            data:{
+                labels:['jan','feb','mar','apr'],
+                datasets:[{
+                    Label:'Revenue 2027',
+                    data:[12,19,23,15],
+                    backgroundColor:['Green']
+                },
+                {
+                    Label:'Revenue 2028',
+                    data:[22,22,30,33],
+                    backgroundColor:['Black']
+                }
+                ]
+            }
+
+
+        })
+    </script>
+</body>
+
+</html>
