@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Chart.js Tutorial</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            padding: 30px;
+        }
+
+        h1,
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .chart-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 60px;
+            flex-wrap: wrap;
+            margin-top: 60px;
+        }
+
+        .chart-box {
+            width: 600px;
+            height: 600px;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, .15);
+        }
+
+        canvas {
+            width: 100% !important;
+            height: 100% !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1 aign="center">Radar Chart</h1>
+
+    <div class="chart-container">
+
+        <div class="chart-box">
+            <canvas id="myChart"></canvas>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        let ctx = document.getElementById('myChart').getContext('2d');
+        new Chart(ctx, {
+            options: {
+                scales: {
+                    r: {
+                        beginAtZero: true,
+                        min: 0,
+                        max: 100
+                    }
+                }
+            },
+            type: 'radar',
+            data: {
+                labels: ['Speed', 'Strength', 'Skill'],
+                datasets: [{
+                    label: 'Player 1',
+                    data: [80, 90, 70],
+                    backgroundColor: 'rgba(0, 0, 255, 0.2)',
+                    borderColor: 'green'
+                },
+                {
+                    label: 'Player 2',
+                    data: [60, 40, 90],
+                    backgroundColor: 'rgba(10, 10, 255, 0.2)',
+                    borderColor: 'blue'
+                }]
+            }
+        });
+
+
+    </script>
+
+</body>
+
+</html>
