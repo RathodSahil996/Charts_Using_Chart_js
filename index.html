@@ -13,57 +13,67 @@
         .chart-container {
             width: 600px;
             margin: auto;
+            margin-bottom: 40px; /* Added spacing between charts */
         }
     </style>
 </head>
 
 <body>
-    <h2>My First Chart</h2>
+    <h2>My First Charts</h2>
+    
     <div class="chart-container">
-        <canvas id="myChart"></canvas>
+        <canvas id="myBarChart"></canvas>
     </div>
-    <!-- ✅ Chart.js CDN -->
+
+    <div class="chart-container">
+        <canvas id="myLineChart"></canvas>
+    </div>
+
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script>
-        const ctx = document.getElementById('myChart');
-        new Chart(ctx, {
+        // 1. Initialize the Bar Chart
+        const barCtx = document.getElementById('myBarChart');
+        new Chart(barCtx, {
             type: 'bar',
             data: {
                 labels: ['Jan', 'Feb', 'Mar', 'Apr'],
-                datasets: [{
-                    label: 'Sales 2027',
-                    data: [12, 19, 23, 15],
-                    backgroundColor: ['red']
-                },
-                {
-                    label: 'Sales 2028',
-                    data: [22, 22, 30, 33],
-                    backgroundColor: ['purple']
-                }
-                
+                datasets: [
+                    {
+                        label: 'Sales 2027',
+                        data: [12, 19, 23, 15],
+                        backgroundColor: 'red'
+                    },
+                    {
+                        label: 'Sales 2028',
+                        data: [22, 22, 30, 33],
+                        backgroundColor: 'purple'
+                    }
                 ]
             }
         }); 
 
-        new Chart(ctx,{
-            type : 'line',
-            data:{
-                labels:['jan','feb','mar','apr'],
-                datasets:[{
-                    Label:'Revenue 2027',
-                    data:[12,19,23,15],
-                    backgroundColor:['Green']
-                },
-                {
-                    Label:'Revenue 2028',
-                    data:[22,22,30,33],
-                    backgroundColor:['Black']
-                }
+        // 2. Initialize the Line Chart on a NEW canvas
+        const lineCtx = document.getElementById('myLineChart');
+        new Chart(lineCtx, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr'],
+                datasets: [
+                    {
+                        label: 'Revenue 2027', // Fixed capitalization of 'label'
+                        data: [12, 19, 23, 15],
+                        borderColor: 'green',  // Use borderColor for the line itself
+                        backgroundColor: 'green'
+                    },
+                    {
+                        label: 'Revenue 2028', // Fixed capitalization of 'label'
+                        data: [22, 22, 30, 33],
+                        borderColor: 'black',  // Use borderColor for the line itself
+                        backgroundColor: 'black'
+                    }
                 ]
             }
-
-
-        })
+        });
     </script>
 </body>
 
