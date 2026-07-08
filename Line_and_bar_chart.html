@@ -31,7 +31,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script>
-        // 1. Initialize the Bar Chart
+      
         const barCtx = document.getElementById('myBarChart');
         new Chart(barCtx, {
             type: 'bar',
@@ -52,24 +52,26 @@
             }
         }); 
 
-        // 2. Initialize the Line Chart on a NEW canvas
+       
         const lineCtx = document.getElementById('myLineChart');
         new Chart(lineCtx, {
             type: 'line',
             data: {
-                labels: ['Jan', 'Feb', 'Mar', 'Apr'],
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
                 datasets: [
                     {
                         label: 'Revenue 2027', 
-                        data: [12, 19, 23, 15],
+                        data: [12, 19, 23, 15, 20, 25, 20, 35, 45, 40, 55, 45],
                         borderColor: 'green',  
                         backgroundColor: 'green'
                     },
                     {
                         label: 'Revenue 2028',
-                        data: [22, 22, 30, 33],
+                        data: [22, 22, 30, 33, 48, 32, 47, 32, 57, 52, 67, 72],
                         borderColor: 'black', 
-                        backgroundColor: 'black'
+                        backgroundColor: 'black',   
+                        fill: false
+                        
                     }
                 ]
             }
