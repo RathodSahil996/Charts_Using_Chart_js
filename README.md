@@ -31,11 +31,3 @@ Demonstrates proportional data visualization using circular charts.
 Showcases how to plot multi-variable data on a two-dimensional chart.
 * Displays a **Radar Chart** comparing two different entities ("Player 1" and "Player 2") across three attributes: Speed, Strength, and Skill.
 * Includes custom axis scaling (0 to 100).
-
-## 🛠️ How to Use
-
-Since these files rely entirely on frontend technologies and a CDN for Chart.js, no local server or build pipeline is required.
-
-1. **Clone the repository:**
-   ```bash
-   git clone [https://github.com/your-username/your-repo-name.git](https://github.com/your-username/your-repo-name.git)
