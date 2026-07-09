@@ -10,7 +10,7 @@ This repository contains a collection of interactive data visualization projects
 
 ## 📁 Files in this Repository
 
-### 1. `basic_charts.html` (Bar & Line Charts)
+### 1. `Line_and_bar_char.html` (Bar & Line Charts)
 A beginner-friendly implementation showing how to render multiple charts on a single page.
 * Features a **Bar Chart** comparing "Sales 2027" vs "Sales 2028".
 * Features a **Line Chart** tracking "Revenue 2027" vs "Revenue 2028" over 12 months.
