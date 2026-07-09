@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NVIDIA GPU Sales Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary-bg: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-main: #333333;
+            --nvidia-green: #76b900;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--primary-bg);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            color: var(--nvidia-green);
+            margin: 0;
+            font-size: 2.5rem;
+        }
+        
+        header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .dashboard-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .chart-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--nvidia-green);
+        }
+
+        .chart-card h2 {
+            font-size: 1.2rem;
+            margin-top: 0;
+            text-align: center;
+            color: #444;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 350px;
+            width: 100%;
+        }
+
+        /* Full width for the line chart */
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-container {
+                grid-template-columns: 1fr;
+            }
+            .full-width {
+                grid-column: span 1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>NVIDIA GPU Performance Dashboard</h1>
+        <p>Synthetic Sales Analysis 2026</p>
+    </header>
+
+    <div class="dashboard-container">
+        <div class="chart-card full-width">
+            <h2>Monthly Units Sold by GPU Family</h2>
+            <div class="chart-container">
+                <canvas id="monthlyTrendChart"></canvas>
+            </div>
+        </div>
+
+        <div class="chart-card">
+            <h2>Top 5 Revenue Drivers (Region & Segment)</h2>
+            <div class="chart-container">
+                <canvas id="revenueChart"></canvas>
+            </div>
+        </div>
+
+        <div class="chart-card">
+            <h2>Warranty Impact on Customer Satisfaction</h2>
+            <div class="chart-container">
+                <canvas id="warrantyChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        
+        const commonOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { position: 'bottom' }
+            }
+        };
+
+        // 1. Monthly Trend Chart (Data from Executive_Sparklines)
+        const ctxMonthly = document.getElementById('monthlyTrendChart').getContext('2d');
+        new Chart(ctxMonthly, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                datasets: [
+                    {
+                        label: 'Consumer Gaming',
+                        data: [12104, 12153, 15052, 14723, 16416, 13247, 8535, 9575, 8884, 10494, 11944, 11565],
+                        borderColor: '#76b900', // Nvidia Green
+                        backgroundColor: 'rgba(118, 185, 0, 0.1)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.3
+                    },
+                    {
+                        label: 'Data Center AI',
+                        data: [652, 493, 738, 628, 768, 743, 489, 508, 366, 652, 539, 451],
+                        borderColor: '#333333',
+                        backgroundColor: 'rgba(51, 51, 51, 0.1)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.3
+                    }
+                ]
+            },
+            options: {
+                ...commonOptions,
+                scales: {
+                    y: { beginAtZero: true, title: { display: true, text: 'Units Sold' } }
+                }
+            }
+        });
+
+        // 2. Top Revenue Drivers (Data from Revenue_Pareto_Analysis)
+        const ctxRevenue = document.getElementById('revenueChart').getContext('2d');
+        new Chart(ctxRevenue, {
+            type: 'bar',
+            data: {
+                labels: [
+                    'NA - Gaming', 
+                    'NA - Datacenter', 
+                    'EU - Gaming', 
+                    'EU - Datacenter', 
+                    'APAC - Datacenter'
+                ],
+                datasets: [{
+                    label: 'Revenue (USD Millions)',
+                    data: [41.85, 39.17, 30.73, 28.53, 27.64],
+                    backgroundColor: [
+                        '#76b900',
+                        '#5c9100',
+                        '#426900',
+                        '#333333',
+                        '#555555'
+                    ],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                ...commonOptions,
+                scales: {
+                    y: { beginAtZero: true, title: { display: true, text: 'Revenue (Millions $)' } }
+                },
+                plugins: {
+                    legend: { display: false }
+                }
+            }
+        });
+
+        // 3. Warranty Impact on Satisfaction (Data from Warranty_Impact_on_Satisfaction)
+        const ctxWarranty = document.getElementById('warrantyChart').getContext('2d');
+        new Chart(ctxWarranty, {
+            type: 'bar',
+            data: {
+                labels: ['12 Months', '24 Months', '36 Months'],
+                datasets: [{
+                    label: 'Avg Satisfaction Score (out of 5)',
+                    data: [4.424, 4.436, 4.423],
+                    backgroundColor: '#76b900',
+                    borderRadius: 5
+                }]
+            },
+            options: {
+                ...commonOptions,
+                scales: {
+                    y: { 
+                        
+                        min: 4.35, 
+                        max: 4.50,
+                        title: { display: true, text: 'Satisfaction Score' } 
+                    }
+                },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return 'Score: ' + context.parsed.y.toFixed(3);
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
